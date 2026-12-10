@@ -114,7 +114,7 @@ h1 .w.name,#done .w.name{background:linear-gradient(100deg,var(--gold) 0%,#fff0c
 @keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 #pct{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;color:var(--cream);min-width:3.2em}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:66px}
-.mag{display:inline-block;translate:var(--mx,0px) var(--my,0px);transition:translate .35s cubic-bezier(.3,1.5,.5,1)}
+.mag{display:inline-block;translate:var(--mx,0px) var(--my,0px);transition:translate .25s ease-out}
 .btn{position:relative;display:inline-flex;align-items:center;gap:.55em;border-radius:999px;font-weight:800;transition:font-size .45s cubic-bezier(.34,1.56,.64,1),padding .45s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s,color .3s,scale .2s}
 .btn:active{scale:.95}
 .yes{--n:0;font-size:calc(18px + var(--n) * 5px);padding:calc(.7em + var(--n) * 1px) 1.35em;color:#1a0d0a;
@@ -168,28 +168,23 @@ h1 .w.name,#done .w.name{background:linear-gradient(100deg,var(--gold) 0%,#fff0c
 .shake .c{animation:shk .3s ease-in-out infinite}
 @keyframes shk{25%{translate:-2px 0}75%{translate:2px 0}}
 
-/* ---------- custom cursor ---------- */
-#cur,#dot{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:none}
+/* ---------- custom cursor: a tiny spinning record ---------- */
+#cur{position:fixed;left:0;top:0;z-index:300;width:0;height:0;pointer-events:none;display:none;will-change:transform}
 .cc,.cc *{cursor:none!important}
-.cc #dot{display:block}.cc #cur{display:grid}
-#dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--cream);box-shadow:0 0 8px #fff6;transition:opacity .2s}
-#cur{width:40px;height:40px;margin:-20px;place-items:center}
-#cur .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #f4e9dc80;transition:inset .35s cubic-bezier(.3,1.6,.5,1),border-color .3s,background .3s}
-#cur svg{position:absolute;width:30px;height:28px;opacity:0;scale:.3;transition:opacity .25s,scale .4s cubic-bezier(.3,1.7,.5,1)}
-#cur .t{position:absolute;top:calc(100% + 14px);left:50%;translate:-50% 0;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .25s}
-#cur.yes .ring{inset:-6px;border-color:#ff8a6e;background:#ff6a4d14}
-#cur .hy,#cur .hn{translate:22px -22px;width:22px;height:20px}
+.cc #cur{display:block}
+#cur .disc{--s:1;--k:1;position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle,#f4e9dc 0 7%,var(--coral) 8% 33%,#0000 34%),repeating-radial-gradient(circle,#2e2624 0 .8px,#0d0a0a .8px 2px);
+  box-shadow:0 0 0 1.5px #f4e9dcb3,0 4px 10px #000c;animation:spin 1.4s linear infinite;scale:calc(var(--s) * var(--k));transition:scale .28s cubic-bezier(.3,1.5,.5,1),filter .25s,box-shadow .25s}
+#cur .hy{position:absolute;left:9px;top:-25px;width:17px;height:16px;opacity:0;scale:.3;transform-origin:0 100%;transition:opacity .2s,scale .3s cubic-bezier(.3,1.7,.5,1)}
+#cur .t{position:absolute;left:17px;top:12px;padding:3px 8px;border-radius:999px;background:#120d0ccc;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:0;translate:-4px 0;transition:opacity .2s,translate .25s}
+#cur.yes .disc{--s:1.4;box-shadow:0 0 0 1.5px var(--coral2),0 4px 12px #000c}
 #cur.yes .hy{opacity:1;scale:1}
-#cur.yes .hy path{animation:thump .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-#cur.yes .t{opacity:1;color:var(--coral2)}
-#cur.no .ring{inset:9px;border-color:#a8968a55}
-#cur.no .hn{opacity:1;scale:.85;animation:shk .25s linear infinite}
-#cur.no .t{opacity:1;color:var(--mute)}
-#cur.btn .ring{inset:-8px;border-color:#f4e9dccc}
-#cur.grab .ring{inset:-6px;border-style:dashed;border-color:var(--gold)}
-#cur.grab .t{opacity:1;color:var(--gold)}
-#cur.down .ring{inset:7px}
-.cc.cyes #dot,.cc.cno #dot{opacity:0}
+#cur.yes .t{opacity:1;translate:0 0;color:var(--coral2)}
+#cur.no .disc{--s:.8;filter:grayscale(1) brightness(.75)}
+#cur.no .t{opacity:1;translate:0 0;color:var(--mute)}
+#cur.btn .disc,#cur.grab .disc{--s:1.25}
+#cur.grab .t{opacity:1;translate:0 0;color:var(--gold)}
+#cur.down .disc{--k:.8}
 
 /* ---------- takeover ---------- */
 #giant{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:radial-gradient(circle,#2a1612,#0b0707 70%);overflow:hidden}
@@ -345,11 +340,9 @@ h1 .w.name,#done .w.name{background:linear-gradient(100deg,var(--gold) 0%,#fff0c
 <div class="grain"></div>
 <footer data-t="foot">сведено с ♥ — <b>Clark</b></footer>
 
-<div id="cur"><span class="ring"></span>
-  <svg class="hy" viewBox="0 0 32 30"><path d="M16 27C4 19 2 9 8 5c4-2.6 7-.4 8 2.6C17 4.6 20 2.4 24 5c6 4 4 14-8 22z" fill="#ff6a4d"/></svg>
-  <svg class="hn" viewBox="0 0 34 30"><path d="M15 27C3 19 1 9 7 5c4-2.6 7-.4 8 2.6L12 13l5 3-3 4 1 7z" fill="#8a776b"/><path d="M19 27c12-8 13-18 7-22-4-2.6-7-.4-8 2.6l2.4 5.4-5 3 3 4z" fill="#8a776b"/></svg>
+<div id="cur"><span class="disc"></span>
+  <svg class="hy" viewBox="0 0 32 30"><path d="M16 27C4 19 2 9 8 5c4-2.6 7-.4 8 2.6C17 4.6 20 2.4 24 5c6 4 4 14-8 22z" fill="#ff6a4d" stroke="#120d0c" stroke-width="2"/></svg>
   <span class="t" id="curT"></span></div>
-<div id="dot"></div>
 
 <script>
 {
@@ -409,24 +402,25 @@ function tick(){fc.clearRect(0,0,W,H);C=C.filter(p=>p.life<p.max&&p.y<H+40&&p.y>
   fc.globalAlpha=1;if(C.length)requestAnimationFrame(tick);else{run=false;fc.clearRect(0,0,W,H)}}
 addEventListener('pointerdown',e=>{if(!e.target.closest('button,.grip,#giant'))emit(e.clientX,e.clientY,9,{power:.5,kinds:'nnhd'})});
 
-/* custom cursor: a dot and a lagging ring that turns into a heart over Yes and a broken heart over No */
-const cur=$('#cur'),dot=$('#dot'),curT=$('#curT'),root=document.documentElement;let cx=-100,cy=-100,lastTrail=0,cs='';
+/* custom cursor: a tiny record glued to the pointer; it only changes look over Yes / No / buttons */
+const cur=$('#cur'),curT=$('#curT'),root=document.documentElement;let cs='-',lastTrail=0;
 if(FINE)root.classList.add('cc');
-function setCur(s){if(s===cs)return;cs=s;cur.className=s;root.classList.toggle('cyes',s==='yes');root.classList.toggle('cno',s==='no');curT.textContent=s==='yes'?T[L].cy:s==='no'?T[L].cn:s==='grab'?T[L].cg:''}
-addEventListener('pointermove',e=>{if(cx<-50){cx=e.clientX;cy=e.clientY}MX=e.clientX;MY=e.clientY;dot.style.transform=`translate(${MX}px,${MY}px)`;
-  const el=e.target.closest&&e.target.closest('[data-cur],button');setCur(el?(el.dataset.cur||'btn'):'');
-  if(cs==='yes'&&!RM&&performance.now()-lastTrail>60){lastTrail=performance.now();emit(MX,MY,1,{power:.3,kinds:'h',grav:-.04,size:.6})}
-  magnet();look(e)});
+function setCur(s){if(s===cs)return;cs=s;cur.classList.remove('yes','no','btn','grab');if(s)cur.classList.add(s);curT.textContent=s==='yes'?T[L].cy:s==='no'?T[L].cn:s==='grab'?T[L].cg:''}
+const stateOf=t=>{const el=t&&t.closest&&t.closest('[data-cur],button');return el?(el.dataset.cur||'btn'):''};
+addEventListener('pointerover',e=>setCur(done&&stateOf(e.target)==='yes'?'':stateOf(e.target)));
+addEventListener('pointermove',e=>{MX=e.clientX;MY=e.clientY;cur.style.transform=`translate3d(${MX}px,${MY}px,0)`;
+  if(cs==='yes'&&!RM&&performance.now()-lastTrail>70){lastTrail=performance.now();emit(MX,MY,1,{power:.25,kinds:'h',grav:-.04,size:.55})}
+  magnet();look(e)},{passive:true});
 addEventListener('pointerdown',()=>cur.classList.add('down'));addEventListener('pointerup',()=>cur.classList.remove('down'));
-document.addEventListener('mouseleave',()=>{cur.style.opacity=dot.style.opacity=0});document.addEventListener('mouseenter',()=>{cur.style.opacity=dot.style.opacity=''});
-(function cl(){cx+=(MX-cx)*.2;cy+=(MY-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)})();
+document.addEventListener('mouseleave',()=>cur.style.opacity=0);document.addEventListener('mouseenter',()=>cur.style.opacity='');
 
-/* Yes pulls toward the cursor, No edges away (but stays clickable) */
+/* Yes leans gently toward the cursor (measured from its resting spot, so it never jitters) */
+let mx=0,my=0;
 function magnet(){if(done||!FINE||RM)return;
-  const r=yes.getBoundingClientRect(),dX=MX-(r.left+r.width/2),dY=MY-(r.top+r.height/2),reach=Math.max(r.width,r.height)*.5+70;
-  if(Math.hypot(dX,dY)<reach){magY.style.setProperty('--mx',dX*.28+'px');magY.style.setProperty('--my',dY*.32+'px')}else{magY.style.setProperty('--mx','0px');magY.style.setProperty('--my','0px')}
-  const s=no.getBoundingClientRect(),nX=MX-(s.left+s.width/2),nY=MY-(s.top+s.height/2),nd=Math.hypot(nX,nY)||1,inside=MX>s.left-4&&MX<s.right+4&&MY>s.top-4&&MY<s.bottom+4,reachN=s.width*.5+60;
-  if(!inside&&nd<reachN){const f=(1-nd/reachN)*10;magN.style.setProperty('--mx',-nX/nd*f+'px');magN.style.setProperty('--my',-nY/nd*f+'px')}else if(!inside){magN.style.setProperty('--mx','0px');magN.style.setProperty('--my','0px')}}
+  const r=yes.getBoundingClientRect(),bx=r.left-mx+r.width/2,by=r.top-my+r.height/2,dX=MX-bx,dY=MY-by,reach=Math.max(r.width,r.height)*.5+50;
+  const inZone=Math.abs(dX)<r.width/2+40&&Math.abs(dY)<r.height/2+40;
+  mx=inZone?Math.max(-10,Math.min(10,dX*.15)):0;my=inZone?Math.max(-6,Math.min(6,dY*.2)):0;
+  magY.style.setProperty('--mx',mx+'px');magY.style.setProperty('--my',my+'px')}
 
 /* the cat watches and reacts */
 function look(e){if(done)return;const r=cat.getBoundingClientRect(),ex=e.clientX-(r.left+r.width/2),ey=e.clientY-(r.top+r.height*.6);
@@ -462,7 +456,7 @@ const catClone=cat.cloneNode(true);catClone.removeAttribute('id');catClone.datas
 function pulses(x,y){for(let i=0;i<3;i++){const e=document.createElement('div');e.className='pulse';document.body.appendChild(e);
   e.animate([{width:'10px',height:'10px',transform:`translate(${x}px,${y}px) translate(-50%,-50%)`,opacity:.9},{width:'55vmax',height:'55vmax',transform:`translate(${x}px,${y}px) translate(-50%,-50%)`,opacity:0}],{duration:1000,delay:i*140,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}).onfinish=()=>e.remove()}}
 let runId=0;const anim=(el,k,o)=>el.animate(k,Object.assign({fill:'forwards'},o)).finished.catch(()=>{});
-async function celebrate(e){if(done)return;done=true;const id=++runId,gone=()=>id!==runId;hover=null;setCur('');cat.classList.remove('shake');win.classList.remove('nervous');win.classList.add('hype');cat.dataset.mood='joy';document.title='Clark ♥ '+T[L].yes;
+async function celebrate(e){if(done)return;done=true;const id=++runId,gone=()=>id!==runId;hover=null;setCur('btn');mx=my=0;cat.classList.remove('shake');win.classList.remove('nervous');win.classList.add('hype');cat.dataset.mood='joy';document.title='Clark ♥ '+T[L].yes;
   magY.style.setProperty('--mx','0px');magY.style.setProperty('--my','0px');
   const fromGiant=e.currentTarget===giant;$('#done').innerHTML=words(T[L].done);
   if(RM){giant.classList.remove('on');ask.style.visibility='hidden';yay.hidden=false;glow.style.opacity=1;again.focus({preventScroll:true});return}
