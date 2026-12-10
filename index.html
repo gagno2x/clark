@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,40px);pointer-events:none}
 .logo{display:flex;align-items:center;gap:12px;pointer-events:auto;font-family:var(--disp);font-size:20px;letter-spacing:.08em;line-height:1}
 .logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 8%,var(--coral) 9% 28%,#0000 29%),repeating-radial-gradient(circle,#1f1817 0 1px,#0b0808 1px 2.5px);box-shadow:0 0 0 1px #ffffff18,0 4px 10px #000;animation:spin 2.4s linear infinite}
-.logo small{font-family:var(--body);font-weight:700;font-size:9px;letter-spacing:.42em;color:var(--mute);display:block;margin-top:4px}
+.logo small{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.3em;color:var(--mute);display:block;margin-top:4px}
 @keyframes spin{to{rotate:360deg}}
 #lang{pointer-events:auto;position:relative;display:flex;padding:4px;border-radius:999px;background:#0008;box-shadow:inset 0 1px 3px #000c,0 1px 0 #ffffff12}
 #lang button{position:relative;z-index:1;width:46px;font-weight:800;font-size:12px;letter-spacing:.18em;padding:7px 0;color:var(--mute);transition:color .3s}
@@ -60,9 +60,9 @@ main{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:1
 .screw{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a7a6c,#3a302a 70%);box-shadow:inset 0 0 0 1px #0007,0 1px 0 #ffffff14}
 .screw::after{content:"";position:absolute;left:2px;right:2px;top:4.25px;height:1.5px;background:#0009;rotate:var(--sr,30deg)}
 .s1{left:12px;top:12px}.s2{right:12px;top:12px;--sr:-50deg}.s3{left:12px;bottom:12px;--sr:80deg}.s4{right:12px;bottom:12px;--sr:10deg}
-.badge-plate{position:absolute;left:30px;bottom:12px;font-size:8px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#7d6a5a;text-shadow:0 1px 0 #0008}
+.badge-plate{position:absolute;left:30px;bottom:12px;font-size:10px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#7d6a5a;text-shadow:0 1px 0 #0008}
 .grip{position:absolute;left:34px;top:-15px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;cursor:grab;touch-action:none;
-  background:linear-gradient(#3a2c26,#241b18);box-shadow:inset 0 1px 0 #ffffff1f,0 6px 14px -4px #000c;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+  background:linear-gradient(#3a2c26,#241b18);box-shadow:inset 0 1px 0 #ffffff1f,0 6px 14px -4px #000c;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);transition:color .3s}
 .grip:hover{color:var(--cream)}
 .grip i{width:14px;height:8px;background:radial-gradient(circle,currentColor 1px,#0000 1.4px) 0 0/4.6px 4px}
 .cols{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,50px);align-items:center}
@@ -91,7 +91,7 @@ main{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:1
 .led{width:8px;height:8px;border-radius:50%;background:#ff3d2e;box-shadow:0 0 8px #ff3d2e,0 0 18px #ff3d2e88}
 .deck.nervous .led{animation:blink .3s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
-.rpm{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.rpm{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
 
 /* info */
 .info{position:relative;min-width:0}
@@ -106,7 +106,7 @@ h1 .w.name,#done .w.name{background:linear-gradient(100deg,var(--gold) 0%,#fff0c
 @keyframes shine{0%,60%{background-position:100% 0}100%{background-position:-120% 0}}
 @keyframes wIn{from{opacity:0;translate:0 .35em;filter:blur(6px)}}
 .eq{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.eq .lbl{font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.eq .lbl{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
 #bars{display:flex;align-items:flex-end;gap:4px;height:30px;padding:5px 8px;border-radius:6px;background:#0007;box-shadow:inset 0 1px 3px #000,0 1px 0 #ffffff0d}
 #bars i{width:6px;height:100%;border-radius:2px;background:linear-gradient(0deg,var(--coral),var(--gold));transform-origin:bottom;animation:eq var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);transition:opacity .4s,filter .4s}
 #bars i.off{animation:none;transform:scaleY(.08);opacity:.35;filter:grayscale(1)}
@@ -176,7 +176,7 @@ h1 .w.name,#done .w.name{background:linear-gradient(100deg,var(--gold) 0%,#fff0c
 #cur{width:40px;height:40px;margin:-20px;place-items:center}
 #cur .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid #f4e9dc80;transition:inset .35s cubic-bezier(.3,1.6,.5,1),border-color .3s,background .3s}
 #cur svg{position:absolute;width:30px;height:28px;opacity:0;scale:.3;transition:opacity .25s,scale .4s cubic-bezier(.3,1.7,.5,1)}
-#cur .t{position:absolute;top:calc(100% + 14px);left:50%;translate:-50% 0;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .25s}
+#cur .t{position:absolute;top:calc(100% + 14px);left:50%;translate:-50% 0;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .25s}
 #cur.yes .ring{inset:-6px;border-color:#ff8a6e;background:#ff6a4d14}
 #cur .hy,#cur .hn{translate:22px -22px;width:22px;height:20px}
 #cur.yes .hy{opacity:1;scale:1}
@@ -213,7 +213,7 @@ h1 .w.name,#done .w.name{background:linear-gradient(100deg,var(--gold) 0%,#fff0c
 .gold .label{inset:33%}
 .gold .label::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#1a0d0a;font-size:clamp(18px,3vw,24px)}
 .gsh{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#0000,#fff9 15deg,#0000 35deg 170deg,#fff6 200deg,#0000 225deg);mix-blend-mode:overlay;pointer-events:none}
-.plate{display:inline-block;margin-bottom:16px;padding:7px 16px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#3a2a12;
+.plate{display:inline-block;margin-bottom:16px;padding:7px 16px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#3a2a12;
   background:linear-gradient(180deg,#f5dca3,#c79e57);box-shadow:inset 0 1px 0 #fff8,0 2px 6px #0008}
 #done{font-family:var(--disp);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:1.14;margin-bottom:8px}
 #sign{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
